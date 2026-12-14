@@ -3,220 +3,154 @@ package streamy.opacko;
 import streamy.spolecne.Spoustec;
 import streamy.spolecne.Spoustec.Ukazka;
 
-import java.util.Comparator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Řešení "Opáčka na test – Java Stream API" (zadání: PDF, 6 úloh).
- *
- * <p>Každá úloha má vlastní blok: vstupní data, řešení po podúkolech (a, b, c) a přehledný výpis
- * s nadpisem "Úloha X". Metody s výsledkem (např. {@link #vyborne}) jsou oddělené od výpisu,
- * aby je šlo testovat; výpis dělá metoda {@code uloha1()} až {@code uloha6()}.
- * Postup myšlení u každé úlohy najdeš v docs/07-opacko-na-test.md.</p>
- *
- * <p>Spuštění: {@code java -cp target/classes streamy.opacko.Opacko vse} (nebo klíč 1 až 6).</p>
- */
+// Řešení "Opáčka na test - Java Stream API" (6 úloh), psané stylem z prezentací:
+// krátké lambdy, jeden krok streamu na řádek, System.out::println, bez pomocných metod.
+// Každá úloha je v samostatné metodě a výpis má nadpis "Úloha X".
+// Spuštění: java -cp target/classes streamy.opacko.Opacko <klíč 1 až 6 nebo vse>
 public class Opacko {
 
-    // ================= Úloha 1: Hodnocení testu =================
-
-    static final List<Integer> RESULTS = List.of(45, 78, 92, 60, 30, 89, 100, 55);
-
-    /** 1a – výsledky "výborně" (více než 90). */
-    static List<Integer> vyborne(List<Integer> results) {
-        return results.stream()
-                .filter(x -> x > 90)
-                .toList();
-    }
-
-    /** 1b – průměrný počet bodů (prázdný seznam -> 0). */
-    static double prumerBodu(List<Integer> results) {
-        return results.stream()
-                .mapToInt(Integer::intValue)    // IntStream má average()
-                .average()                      // OptionalDouble
-                .orElse(0);
-    }
-
-    /** Převod bodů na slovní hodnocení. */
-    static String znamka(int body) {
-        if (body < 50) return "nedostatečně";
-        if (body < 65) return "dostatečně";
-        if (body < 80) return "dobře";
-        if (body < 90) return "chvalitebně";
-        return "výborně";
-    }
-
-    /** 1c – "slovní hodnocení - počet bodů" pro každý výsledek. */
-    static List<String> slovniHodnoceni(List<Integer> results) {
-        return results.stream()
-                .map(x -> znamka(x) + " - " + x)
-                .toList();
-    }
-
+    // ===== Úloha 1: Hodnocení testu =====
     static void uloha1() {
         System.out.println("===== Úloha 1: Hodnocení testu =====");
-        System.out.println("1a) Výsledky 'výborně' (> 90):");
-        vyborne(RESULTS).forEach(x -> System.out.println("    " + x));
-        System.out.println("1b) Průměr bodů: " + prumerBodu(RESULTS));
-        System.out.println("1c) Slovní hodnocení:");
-        slovniHodnoceni(RESULTS).forEach(x -> System.out.println("    " + x));
-    }
+        List<Integer> results = List.of(45, 78, 92, 60, 30, 89, 100, 55);
 
-    // ================= Úloha 2: Textová transformace =================
+        // 1a - výsledky větší než 90
+        System.out.println("Úloha 1a:");
+        results.stream()
+                .filter(x -> x > 90)
+                .forEach(System.out::println);
 
-    static final String TEXT = "Stream API v jazyce Java je mocný nástroj.";
+        // 1b - průměrný počet bodů
+        double average = results.stream()
+                .mapToInt(x -> x)
+                .average()
+                .orElse(0);
+        System.out.println("Úloha 1b: " + average);
 
-    /** Rozdělení textu na slova (tečka na konci zůstává u posledního slova). */
-    static List<String> slova(String text) {
-        return List.of(text.split(" "));
-    }
-
-    /** 2a – slova s délkou alespoň 5 znaků. */
-    static List<String> dlouhaSlova(String text) {
-        return slova(text).stream()
-                .filter(s -> s.length() >= 5)
+        // 1c - slovní hodnocení ve formátu "hodnocení - body"
+        List<String> grades = results.stream()
+                .map(x -> {
+                    if (x < 50) return "nedostatečně - " + x;
+                    if (x < 65) return "dostatečně - " + x;
+                    if (x < 80) return "dobře - " + x;
+                    if (x < 90) return "chvalitebně - " + x;
+                    return "výborně - " + x;
+                })
                 .toList();
+        System.out.println("Úloha 1c:");
+        grades.forEach(System.out::println);
     }
 
-    /** 2b – délky všech slov. */
-    static List<Integer> delkySlov(String text) {
-        return slova(text).stream()
-                .map(String::length)
-                .toList();
-    }
-
-    /** 2c – velká písmena, bez slov kratších než 4 znaky. */
-    static List<String> velkaSlova(String text) {
-        return slova(text).stream()
-                .filter(s -> s.length() >= 4)
-                .map(String::toUpperCase)
-                .toList();
-    }
-
+    // ===== Úloha 2: Textová transformace =====
     static void uloha2() {
         System.out.println("===== Úloha 2: Textová transformace =====");
-        System.out.println("2a) Slova s délkou >= 5:");
-        dlouhaSlova(TEXT).forEach(s -> System.out.println("    " + s));
-        System.out.println("2b) Délky slov: " + delkySlov(TEXT));
-        System.out.println("2c) Velká písmena, slova >= 4 znaky: " + velkaSlova(TEXT));
-    }
+        String text = "Stream API v jazyce Java je mocný nástroj.";
+        String[] words = text.split(" ");
 
-    // ================= Úloha 3: Telefonní seznam =================
+        // 2a - slova s délkou alespoň 5 znaků
+        System.out.println("Úloha 2a:");
+        Arrays.stream(words)
+                .filter(x -> x.length() >= 5)
+                .forEach(System.out::println);
 
-    static final List<String> ENTRIES = List.of("Anna:1234", "Petr:6789", "Karel:1357", "Anna:4321");
-
-    static String jmeno(String zaznam) {
-        return zaznam.split(":")[0];
-    }
-
-    static String cislo(String zaznam) {
-        return zaznam.split(":")[1];
-    }
-
-    /** 3a – unikátní jména (pořadí prvního výskytu). */
-    static List<String> unikatniJmena(List<String> entries) {
-        return entries.stream()
-                .map(Opacko::jmeno)
-                .distinct()
+        // 2b - seznam délek všech slov
+        List<Integer> lengths = Arrays.stream(words)
+                .map(String::length)
                 .toList();
+        System.out.println("Úloha 2b: " + lengths);
+
+        // 2c - velká písmena, bez slov kratších než 4 znaky
+        List<String> upperWords = Arrays.stream(words)
+                .filter(x -> x.length() >= 4)
+                .map(String::toUpperCase)
+                .toList();
+        System.out.println("Úloha 2c: " + upperWords);
     }
 
-    /** 3b – mapa jméno -> seznam čísel (LinkedHashMap kvůli stabilnímu pořadí výpisu). */
-    static Map<String, List<String>> cislaPodleJmena(List<String> entries) {
-        return entries.stream()
-                .collect(Collectors.groupingBy(
-                        Opacko::jmeno,                                       // klíč
-                        LinkedHashMap::new,                                  // typ mapy
-                        Collectors.mapping(Opacko::cislo, Collectors.toList()))); // hodnota
-    }
-
-    /** 3c – počet různých lidí. */
-    static long pocetLidi(List<String> entries) {
-        return entries.stream()
-                .map(Opacko::jmeno)
-                .distinct()
-                .count();
-    }
-
+    // ===== Úloha 3: Telefonní seznam =====
     static void uloha3() {
         System.out.println("===== Úloha 3: Telefonní seznam =====");
-        System.out.println("3a) Unikátní jména: " + unikatniJmena(ENTRIES));
-        System.out.println("3b) Jméno -> čísla: " + cislaPodleJmena(ENTRIES));
-        System.out.println("3c) Počet různých lidí: " + pocetLidi(ENTRIES));
+        List<String> entries = List.of("Anna:1234", "Petr:6789", "Karel:1357", "Anna:4321");
+
+        // 3a - unikátní jména
+        List<String> uniqueNames = entries.stream()
+                .map(x -> x.split(":")[0])
+                .distinct()
+                .toList();
+        System.out.println("Úloha 3a: " + uniqueNames);
+
+        // 3b - mapa: jméno -> seznam čísel
+        Map<String, List<String>> phones = entries.stream()
+                .collect(Collectors.groupingBy(
+                        x -> x.split(":")[0],
+                        LinkedHashMap::new,
+                        Collectors.mapping(x -> x.split(":")[1], Collectors.toList())));
+        System.out.println("Úloha 3b: " + phones);
+
+        // 3c - počet různých lidí
+        long count = entries.stream()
+                .map(x -> x.split(":")[0])
+                .distinct()
+                .count();
+        System.out.println("Úloha 3c: " + count);
     }
 
-    // ================= Úloha 4: Práce s Optional =================
-
-    static final List<Integer> NUMBERS = List.of(7, 2, 9, 4, 10, 3);
-
-    /** 4a – první sudé číslo větší než 5. */
-    static Optional<Integer> prvniSudeVetsiNez5(List<Integer> numbers) {
-        return numbers.stream()
-                .filter(x -> x % 2 == 0 && x > 5)
-                .findFirst();
-    }
-
+    // ===== Úloha 4: Práce s Optional =====
     static void uloha4() {
         System.out.println("===== Úloha 4: Práce s Optional =====");
-        Optional<Integer> number = prvniSudeVetsiNez5(NUMBERS);
-        System.out.println("4a) První sudé číslo > 5: " + number);
-        System.out.print("4b) Dvojnásobek: ");
+        List<Integer> numbers = List.of(7, 2, 9, 4, 10, 3);
+
+        // 4a - první sudé číslo větší než 5
+        Optional<Integer> number = numbers.stream()
+                .filter(x -> x % 2 == 0 && x > 5)
+                .findFirst();
+        System.out.println("Úloha 4a: " + number);
+
+        // 4b - dvojnásobek, jinak "nenalezeno"
+        System.out.println("Úloha 4b:");
         number.ifPresentOrElse(
                 x -> System.out.println(x * 2),
                 () -> System.out.println("nenalezeno"));
     }
 
-    // ================= Úloha 5: Knihy v knihovně =================
+    // ===== Úloha 5: Knihy v knihovně =====
+    static void uloha5() {
+        System.out.println("===== Úloha 5: Knihy v knihovně =====");
+        List<Book> books = List.of(
+                new Book("Java základy", 300),
+                new Book("Stream API", 180),
+                new Book("Algoritmy", 450),
+                new Book("Testování", 220)
+        );
 
-    static final List<Book> BOOKS = List.of(
-            new Book("Java základy", 300),
-            new Book("Stream API", 180),
-            new Book("Algoritmy", 450),
-            new Book("Testování", 220)
-    );
-
-    /** 5a – názvy knih s více než 200 stranami, od nejdelší. */
-    static List<String> nazvyDlouhychKnih(List<Book> books) {
-        return books.stream()
+        // 5a - názvy knih nad 200 stran, od nejdelší
+        System.out.println("Úloha 5a:");
+        books.stream()
                 .filter(b -> b.getPages() > 200)
-                .sorted(Comparator.comparing(Book::getPages).reversed())
+                .sorted(Comparator.comparingInt(Book::getPages).reversed())
                 .map(Book::getTitle)
-                .toList();
-    }
+                .forEach(System.out::println);
 
-    /** 5b – průměrný počet stran. */
-    static double prumerStran(List<Book> books) {
-        return books.stream()
+        // 5b - průměrný počet stran
+        double averagePages = books.stream()
                 .mapToInt(Book::getPages)
                 .average()
                 .orElse(0);
+        System.out.println("Úloha 5b: " + averagePages);
     }
 
-    static void uloha5() {
-        System.out.println("===== Úloha 5: Knihy v knihovně =====");
-        System.out.println("5a) Knihy > 200 stran (sestupně podle stran):");
-        nazvyDlouhychKnih(BOOKS).forEach(t -> System.out.println("    " + t));
-        System.out.println("5b) Průměrný počet stran: " + prumerStran(BOOKS));
-    }
-
-    // ================= Úloha 6 (bonus): Jména podle posledního písmene =================
-
-    static final List<String> NAMES = List.of("Eva", "Adam", "Tereza", "Radim", "Jan", "Marek");
-
-    /** 6 – řazení podle posledního znaku (shodná písmena zůstanou v původním pořadí: sorted je stabilní). */
-    static List<String> podlePosledniho(List<String> names) {
-        return names.stream()
-                .sorted(Comparator.comparing(n -> n.charAt(n.length() - 1)))
-                .toList();
-    }
-
+    // ===== Úloha 6 (bonus): Jména podle posledního písmene =====
     static void uloha6() {
         System.out.println("===== Úloha 6 (bonus): Jména podle posledního písmene =====");
-        System.out.println("6) " + podlePosledniho(NAMES));
+        List<String> names = List.of("Eva", "Adam", "Tereza", "Radim", "Jan", "Marek");
+
+        List<String> sortedNames = names.stream()
+                .sorted(Comparator.comparing(s -> s.charAt(s.length() - 1)))
+                .toList();
+        System.out.println("Úloha 6: " + sortedNames);
     }
 
     public static void main(String[] args) {
@@ -227,6 +161,6 @@ public class Opacko {
         katalog.put("4", new Ukazka("Práce s Optional", Opacko::uloha4));
         katalog.put("5", new Ukazka("Knihy v knihovně", Opacko::uloha5));
         katalog.put("6", new Ukazka("Bonus: jména podle posledního písmene", Opacko::uloha6));
-        Spoustec.spust("Opáčko na test – Java Stream API", katalog, args);
+        Spoustec.spust("Opáčko na test - Java Stream API", katalog, args);
     }
 }

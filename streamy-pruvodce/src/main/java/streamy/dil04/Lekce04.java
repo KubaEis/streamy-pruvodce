@@ -20,7 +20,7 @@ public class Lekce04 {
 
     static final List<String> ZAZNAMY = List.of("Anna:1234", "Petr:6789", "Karel:1357", "Anna:4321");
 
-    /** Collectors.toList() = starší zápis stejného jako .toList(). Výstup: [Anna, Petr, Karel, Anna] */
+    // Collectors.toList() = starší zápis stejného jako .toList(). Výstup: [Anna, Petr, Karel, Anna]
     static void ukazkaCollectToList() {
         List<String> jmena = ZAZNAMY.stream()
                 .map(z -> z.split(":")[0])
@@ -28,13 +28,13 @@ public class Lekce04 {
         System.out.println(jmena);
     }
 
-    /** toSet() odstraní duplicity (ale bez zaručeného pořadí). Výstup: počet 3 */
+    // toSet() odstraní duplicity (ale bez zaručeného pořadí). Výstup: počet 3
     static void ukazkaToSet() {
         Set<String> jmena = ZAZNAMY.stream().map(z -> z.split(":")[0]).collect(Collectors.toSet());
         System.out.println(jmena.size());
     }
 
-    /** joining spojí texty do jednoho. Výstup: Anna, Petr, Karel, Anna */
+    // joining spojí texty do jednoho. Výstup: Anna, Petr, Karel, Anna
     static void ukazkaJoining() {
         String spojene = ZAZNAMY.stream()
                 .map(z -> z.split(":")[0])
@@ -42,14 +42,14 @@ public class Lekce04 {
         System.out.println(spojene);
     }
 
-    /** groupingBy(klíč) = Map<klíč, List<prvků>>. Výstup: {Anna=[Anna:1234, Anna:4321], Karel=[Karel:1357], Petr=[Petr:6789]} */
+    // groupingBy(klíč) = Map<klíč, List<prvků>>. Výstup: {Anna=[Anna:1234, Anna:4321], Karel=[Karel:1357], Petr=[Petr:6789]}
     static void ukazkaGroupingBy() {
         Map<String, List<String>> skupiny = ZAZNAMY.stream()
                 .collect(Collectors.groupingBy(z -> z.split(":")[0]));
         System.out.println(new java.util.TreeMap<>(skupiny));
     }
 
-    /** groupingBy + mapping: v hodnotách jen to, co chci. Výstup: {Anna=[1234, 4321], Karel=[1357], Petr=[6789]} */
+    // groupingBy + mapping: v hodnotách jen to, co chci. Výstup: {Anna=[1234, 4321], Karel=[1357], Petr=[6789]}
     static void ukazkaGroupingByMapping() {
         Map<String, List<String>> telefony = ZAZNAMY.stream()
                 .collect(Collectors.groupingBy(
@@ -59,21 +59,21 @@ public class Lekce04 {
         System.out.println(new java.util.TreeMap<>(telefony));
     }
 
-    /** groupingBy + counting: kolikrát se který klíč vyskytl. Výstup: {Anna=2, Karel=1, Petr=1} */
+    // groupingBy + counting: kolikrát se který klíč vyskytl. Výstup: {Anna=2, Karel=1, Petr=1}
     static void ukazkaGroupingByCounting() {
         Map<String, Long> pocty = ZAZNAMY.stream()
                 .collect(Collectors.groupingBy(z -> z.split(":")[0], Collectors.counting()));
         System.out.println(new java.util.TreeMap<>(pocty));
     }
 
-    /** partitioningBy rozdělí na dvě skupiny (true/false). Výstup: {false=[3, 5], true=[2, 4]} */
+    // partitioningBy rozdělí na dvě skupiny (true/false). Výstup: {false=[3, 5], true=[2, 4]}
     static void ukazkaPartitioningBy() {
         Map<Boolean, List<Integer>> rozdeleni = List.of(2, 3, 4, 5).stream()
                 .collect(Collectors.partitioningBy(n -> n % 2 == 0));
         System.out.println(rozdeleni);
     }
 
-    /** toMap: klíč a hodnota. Při duplicitním klíči by vznikla výjimka (viz třetí argument). */
+    // toMap: klíč a hodnota. Při duplicitním klíči by vznikla výjimka (viz třetí argument).
     static void ukazkaToMap() {
         Map<String, Integer> delky = List.of("Eva", "Adam", "Tereza").stream()
                 .collect(Collectors.toMap(s -> s, String::length));

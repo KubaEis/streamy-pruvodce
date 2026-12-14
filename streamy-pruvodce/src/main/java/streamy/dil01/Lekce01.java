@@ -16,7 +16,7 @@ import java.util.stream.Stream;
  */
 public class Lekce01 {
 
-    /** Cyklus vs. stream: stejný úkol (součet sudých čísel). Výstup: 12 a 12 */
+    // Cyklus vs. stream: stejný úkol (součet sudých čísel). Výstup: 12 a 12
     static void ukazkaCyklusVsStream() {
         List<Integer> cisla = List.of(1, 2, 3, 4, 5, 6);
 
@@ -33,7 +33,7 @@ public class Lekce01 {
         System.out.println(soucet2);
     }
 
-    /** Čtyři nejčastější zdroje streamu. Výstup: 3, 3, 3, 5 */
+    // Čtyři nejčastější zdroje streamu. Výstup: 3, 3, 3, 5
     static void ukazkaZdroje() {
         List<String> seznam = List.of("a", "b", "c");
         String[] pole = {"a", "b", "c"};
@@ -44,7 +44,7 @@ public class Lekce01 {
         System.out.println(IntStream.rangeClosed(1, 5).count());      // z rozsahu čísel 1..5
     }
 
-    /** Pipeline: zdroj -> mezilehlé operace -> terminální operace. Výstup: [16, 36] */
+    // Pipeline: zdroj -> mezilehlé operace -> terminální operace. Výstup: [16, 36]
     static void ukazkaPipeline() {
         List<Integer> vysledek = List.of(1, 2, 3, 4, 5, 6).stream()   // ZDROJ
                 .filter(n -> n % 2 == 0)                              // mezilehlá: 2, 4, 6
@@ -54,7 +54,7 @@ public class Lekce01 {
         System.out.println(vysledek);
     }
 
-    /** Líné vyhodnocení: bez terminální operace se nic nevypíše. */
+    // Líné vyhodnocení: bez terminální operace se nic nevypíše.
     static void ukazkaLinost() {
         Stream<Integer> stream = Stream.of(1, 2, 3)
                 .peek(n -> System.out.println("zpracovávám " + n));   // jen popis, nic se neděje
@@ -62,7 +62,7 @@ public class Lekce01 {
         stream.toList();                                              // terminální -> teprve teď se vypisuje
     }
 
-    /** Stream lze použít jen jednou. Výstup: 3, pak chybová hláška. */
+    // Stream lze použít jen jednou. Výstup: 3, pak chybová hláška.
     static void ukazkaJedenStream() {
         Stream<String> stream = Stream.of("a", "b", "c");
         System.out.println(stream.count());
@@ -73,7 +73,7 @@ public class Lekce01 {
         }
     }
 
-    /** Stream nemění zdroj. Výstup: [1, 2, 3, 4] a [2, 4] */
+    // Stream nemění zdroj. Výstup: [1, 2, 3, 4] a [2, 4]
     static void ukazkaNemeniZdroj() {
         List<Integer> zdroj = List.of(1, 2, 3, 4);
         List<Integer> sude = zdroj.stream().filter(n -> n % 2 == 0).toList();

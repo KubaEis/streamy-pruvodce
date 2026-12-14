@@ -14,39 +14,39 @@ import java.util.Map;
  */
 public class Lekce06 {
 
-    /** Jednoduchá třída pro ukázky (záměrně record: konstruktor a gettery vzniknou samy). */
+    // Jednoduchá třída pro ukázky (záměrně record: konstruktor a gettery vzniknou samy).
     record Osoba(String jmeno, int vek) {
     }
 
     static final List<Osoba> LIDE = List.of(
             new Osoba("Eva", 30), new Osoba("Adam", 25), new Osoba("Jan", 30), new Osoba("Marek", 20));
 
-    /** Přirozené řazení čísel a textů. Výstup: [1, 3, 5] a [Adam, Eva, Jan] */
+    // Přirozené řazení čísel a textů. Výstup: [1, 3, 5] a [Adam, Eva, Jan]
     static void ukazkaPrirozene() {
         System.out.println(List.of(5, 1, 3).stream().sorted().toList());
         System.out.println(List.of("Jan", "Adam", "Eva").stream().sorted().toList());
     }
 
-    /** Sestupně: Comparator.reverseOrder(). Výstup: [5, 3, 1] */
+    // Sestupně: Comparator.reverseOrder(). Výstup: [5, 3, 1]
     static void ukazkaSestupne() {
         System.out.println(List.of(5, 1, 3).stream().sorted(Comparator.reverseOrder()).toList());
     }
 
-    /** Podle vlastnosti objektu: Comparator.comparing. Výstup: jména podle věku vzestupně */
+    // Podle vlastnosti objektu: Comparator.comparing. Výstup: jména podle věku vzestupně
     static void ukazkaComparing() {
         System.out.println(LIDE.stream()
                 .sorted(Comparator.comparing(Osoba::vek))
                 .map(Osoba::jmeno).toList());                     // [Marek, Adam, Eva, Jan]
     }
 
-    /** reversed otočí pořadí. Výstup: [Eva, Jan, Adam, Marek] (shodný věk Eva/Jan zůstane v původním pořadí) */
+    // reversed otočí pořadí. Výstup: [Eva, Jan, Adam, Marek] (shodný věk Eva/Jan zůstane v původním pořadí)
     static void ukazkaReversed() {
         System.out.println(LIDE.stream()
                 .sorted(Comparator.comparing(Osoba::vek).reversed())
                 .map(Osoba::jmeno).toList());
     }
 
-    /** thenComparing = druhé kritérium při shodě. Výstup: [Jan, Eva, Adam, Marek] */
+    // thenComparing = druhé kritérium při shodě. Výstup: [Jan, Eva, Adam, Marek]
     static void ukazkaThenComparing() {
         System.out.println(LIDE.stream()
                 .sorted(Comparator.comparing(Osoba::vek).reversed()      // 1. věk sestupně
@@ -54,7 +54,7 @@ public class Lekce06 {
                 .map(Osoba::jmeno).toList());
     }
 
-    /** Vlastní lambda: (a, b) -> Integer.compare(b, a) řadí sestupně. Výstup: [30, 30, 25, 20] */
+    // Vlastní lambda: (a, b) -> Integer.compare(b, a) řadí sestupně. Výstup: [30, 30, 25, 20]
     static void ukazkaLambdaComparator() {
         System.out.println(LIDE.stream()
                 .map(Osoba::vek)
@@ -62,7 +62,7 @@ public class Lekce06 {
                 .toList());
     }
 
-    /** Řazení podle posledního písmene (bonus z opáčka). Výstup: [Eva, Tereza, Marek, Adam, Radim, Jan] */
+    // Řazení podle posledního písmene (bonus z opáčka). Výstup: [Eva, Tereza, Marek, Adam, Radim, Jan]
     static void ukazkaPosledniPismeno() {
         List<String> jmena = List.of("Eva", "Adam", "Tereza", "Radim", "Jan", "Marek");
         System.out.println(jmena.stream()
