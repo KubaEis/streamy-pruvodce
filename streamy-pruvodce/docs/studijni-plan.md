@@ -11,7 +11,8 @@ Celé to jde zvládnout za **cca 2,5 až 3 hodiny**. Nejdůležitější je posl
 | 5 | [Díl 5 – Optional](05-optional.md) | 15 min | `ifPresentOrElse` |
 | 6 | [Díl 6 – řazení](06-razeni-a-comparator.md) | 20 min | `comparing`, `reversed`, `charAt` |
 | 7 | [Opáčko krok za krokem](07-opacko-na-test.md) | 45 min | přečíst úlohu, **zavřít řešení, napsat si ji sám**, porovnat s `Opacko.java` |
-| 8 | [Taháček](tahak.md) | 10 min | prohlédnout večer a ráno před testem |
+| 8 | [Úkoly z prezentace](08-prezentace-ukoly.md) | 20 min | spustit `Prezentace vse`, závěrečný úkol (`Person`) zkusit napsat sám |
+| 9 | [Taháček](tahak.md) | 10 min | prohlédnout večer a ráno před testem |
 
 ## Samostatný nácvik (nejdůležitější)
 1. Založ si prázdnou třídu a z PDF zadání napiš všech 6 úloh **bez nahlížení**. Všechny výpisy označ `Úloha 1a:`, `Úloha 1b:`...

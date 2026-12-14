@@ -37,7 +37,7 @@ List<String> grades = results.stream().map(x -> {
 Výstup: `nedostatečně - 45, dobře - 78, výborně - 92, dostatečně - 60, nedostatečně - 30, chvalitebně - 89, výborně - 100, dostatečně - 55`.
 
 Pasti: (a) je **více než 90** (`> 90`), ale ve (c) je "výborně" od 90 včetně (jinak ne, protože 90 není `< 90`). Hranice: 50 → dostatečně, 65 → dobře, 80 → chvalitebně, 90 → výborně.
-Čistší varianta: pomocnou metodu `znamka(int)` a `.map(x -> znamka(x) + " - " + x)` (jak je v kódu projektu).
+Kód v projektu je psaný stejně jako na slajdech: všechno v jedné metodě `uloha1()`, lambda s blokovým tělem a `return` na každé cestě.
 
 ---
 
@@ -102,9 +102,9 @@ Detaily viz [díl 5](05-optional.md).
 ---
 
 ## Úloha 5 – Knihy
-Třída s **atributy `title` a `pages`**, konstruktorem a gettery:
+Třída s **atributy `title` a `pages`**, konstruktorem a gettery (stejný tvar jako `Person` v prezentaci):
 ```java
-class Book {
+public class Book {
     private final String title;
     private final int pages;
     Book(String title, int pages) { this.title = title; this.pages = pages; }
@@ -119,7 +119,7 @@ Ještě kratší: `record Book(String title, int pages) {}` – ale zadání ř�
 ```java
 books.stream()
      .filter(b -> b.getPages() > 200)
-     .sorted(Comparator.comparing(Book::getPages).reversed())
+     .sorted(Comparator.comparingInt(Book::getPages).reversed())
      .map(Book::getTitle)
      .forEach(System.out::println);   // Algoritmy, Java základy, Testování
 ```

@@ -17,21 +17,23 @@ a očekávané výstupy. Vše česky.
 | 5 | `Optional` | [docs/05](docs/05-optional.md) | `streamy.dil05.Lekce05` |
 | 6 | Řazení a `Comparator` | [docs/06](docs/06-razeni-a-comparator.md) | `streamy.dil06.Lekce06` |
 | – | **Opáčko na test** (6 úloh krok za krokem) | [docs/07](docs/07-opacko-na-test.md) | `streamy.opacko.Opacko` |
+| – | **Úkoly z prezentace 1. Streamy** (úkoly 1-6b + závěrečný) | [docs/08](docs/08-prezentace-ukoly.md) | `streamy.prezentace.Prezentace` |
 
-Dále: [Studijní plán na večer před testem](docs/studijni-plan.md) · [Taháček](docs/tahak.md) · [Slovníček pojmů](docs/slovnicek-pojmu.md).
+Dále: [Přehled všech metod Stream API](README_METODY_STREAM.md) · [Studijní plán na večer před testem](docs/studijni-plan.md) · [Taháček](docs/tahak.md) · [Slovníček pojmů](docs/slovnicek-pojmu.md).
 
 ## Struktura
 
 ```text
 streamy-pruvodce/
 ├── pom.xml                      Maven, JDK 25, JUnit 5
-├── docs/                        kapitoly 01-07, taháček, slovníček, studijní plán
+├── docs/                        kapitoly 01-08, taháček, slovníček, studijní plán
 └── src/
     ├── main/java/streamy/
     │   ├── spolecne/Spoustec.java     spouštění jednotlivých ukázek
     │   ├── dil01 ... dil06/           Lekce01 až Lekce06
-    │   └── opacko/                    Opacko (úlohy 1-6) a Book
-    └── test/java/streamy/opacko/OpackoTest.java
+    │   ├── opacko/                    Opacko (úlohy 1-6) a Book
+    │   └── prezentace/                Prezentace (úkoly ze slajdů) a Person
+    └── test/java/streamy/   OpackoTest, PrezentaceTest, TestPomucky
 ```
 
 ## Spuštění
@@ -57,7 +59,7 @@ Bez Mavenu stačí: `javac -encoding UTF-8 -d target/classes $(find src/main -na
 ```bash
 mvn test
 ```
-`OpackoTest` kontroluje všechny podúlohy opáčka proti očekávaným výsledkům ze zadání (včetně hranic známek a prázdných vstupů).
+`OpackoTest` a `PrezentaceTest` porovnávají výpis každé úlohy s očekávaným výstupem (řádek po řádku).
 
 ## Jak to použít zítra před testem
 1. [Studijní plán](docs/studijni-plan.md) – pořadí a časy.
@@ -68,8 +70,8 @@ mvn test
 ## Poznámky k původnímu projektu StreamyOpackonaTest
 Původní řešení fungovalo, tady je ale upraveno a vysvětleno:
 * `Main.java` byl jen šablona IntelliJ (nic z úloh) → nahrazen třídou `Opacko` se spouštěčem po úlohách,
-* každé řešení je rozdělené na **metodu s výsledkem** (testovatelné) a **výpis** s popisky `1a)`, `1b)`...,
-* `Book` má `private` atributy a gettery místo přímého přístupu `x.pages`,
-* kontrola `1c` přesunuta do pomocné metody `znamka(int)`,
+* styl kódu sjednocen s prezentacemi (krátké lambdy, jeden krok streamu na řádek, `System.out::println`, žádné pomocné metody),
+* výpis má popisky `Úloha 1a:`, `Úloha 1b:`... (zadání požaduje přehledný výpis),
+* `Book` má `private` atributy a gettery stejně jako `Person` v prezentaci,
 * u úlohy 3b je `LinkedHashMap`, takže pořadí jmen ve výpisu je stabilní,
-* doplněny kapitoly s vysvětlením, taháček a testy.
+* doplněny úkoly z prezentace (třída `Prezentace`), kapitoly, taháček a testy.
